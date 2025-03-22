@@ -4,5 +4,5 @@
 
 ### Responses
 
-- [[Game log file posting responses]]
-- [[Save file tracking posting responses]]
+- [[Game Log Posting Responses]]
+- [[Save File Tracking Responses]]
