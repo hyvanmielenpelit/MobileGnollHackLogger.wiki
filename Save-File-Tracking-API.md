@@ -1,24 +1,3 @@
-## Common 
-### Login Error Responses
-
-| Error | Status Code | Has Message | Format | Contents | 
-|:------|:-----------:|:-----------:|:------:|:---------|
-| User name is missing | 400 | Yes | JSON | Failed model items |
-| Password is missing | 400 | Yes | JSON | Failed model items |
-| Anti-Forgery Token is missing | 400 | Yes | JSON | Failed model items |
-| All model data is missing | 400 | Yes | Plain text | Error |
-| User name is missing. | 400 | Yes | Plain text | Error |
-| Password is missing | 400 | Yes | Plain text | Error |
-| Anti-Forgery Token is missing | 400 | Yes | Plain text | Error |
-| Anti-Forgery Token is wrong | 401 | Yes | Plain text | Error |
-| User is banned | 423 | Yes | Plain text | Error with user name |
-| Error verifying the user: User is null | 500 | Yes | Plain text | Error |
-| Error verifying the user: Exception | 500 | Yes | Plain text | Error only, no exception message|
-| User requires two-factor authentication (user misconfiguration) | 412 | Yes | Plain text | Error with user name |
-| User is locked out | 423 | Yes | Plain text | Error with user name |
-| Login failed for user | 403 | Yes | Plain text | Error with user name |
-| General exception | 500 | Yes | Plain text | Text: "Exception", no Exception details |
-
 ## Create
 ### Client Request
 - **URL:** `/api/savefiletracking/create`
@@ -27,6 +6,17 @@
 ### Server Code
 - **Controller:** SaveFileTrackingController
 - **Method:** Create
+
+### Request Fields
+
+| Name | Type | Max Length | Required | Contents |
+|:-----|:----:|:----------:|:--------:|:---------|
+| TimeStamp | long | N/A | Yes | Unix time stamp of saved game |
+| Sha256 | string | MAX | Yes | Sha256 of saved game base64 encoded |
+| FileLength | long | N/A | Yes | File length of saved game in bytes |
+| UserName | string | 30 | Yes | User name |
+| Password | string | 63 | Yes | Password |
+| AntiForgeryToken | string | MAX | Yes | Anti-forgery token from client |
 
 ### Errors
 
@@ -54,6 +44,18 @@
 ### Server Code
 - **Controller:** SaveFileTrackingController
 - **Method:** Use
+
+### Request Fields
+
+| Name | Type | Max Length | Required | Contents |
+|:-----|:----:|:----------:|:--------:|:---------|
+| EncryptedId | string | MAX | Yes | EncryptedId of SaveFileTracking returned from `create` |
+| TimeStamp | long | N/A | Yes | Unix time stamp of saved game |
+| Sha256 | string | MAX | Yes | Sha256 of saved game base64 encoded |
+| FileLength | long | N/A | Yes | File length of saved game in bytes |
+| UserName | string | 30 | Yes | User name |
+| Password | string | 63 | Yes | Password |
+| AntiForgeryToken | string | MAX | Yes | Anti-forgery token from client |
 
 ### Errors
 
@@ -88,3 +90,24 @@
 | Success | Status Code | Has Message | Format | Message Contents |
 |:--------|:-----------:|:-----------:|:------:|:-----------------|
 | SaveFileTracking use succeeded | 200 | No | Empty | Empty |
+
+## Common 
+### Login Error Responses
+
+| Error | Status Code | Has Message | Format | Contents | 
+|:------|:-----------:|:-----------:|:------:|:---------|
+| User name is missing | 400 | Yes | JSON | Failed model items |
+| Password is missing | 400 | Yes | JSON | Failed model items |
+| Anti-Forgery Token is missing | 400 | Yes | JSON | Failed model items |
+| All model data is missing | 400 | Yes | Plain text | Error |
+| User name is missing. | 400 | Yes | Plain text | Error |
+| Password is missing | 400 | Yes | Plain text | Error |
+| Anti-Forgery Token is missing | 400 | Yes | Plain text | Error |
+| Anti-Forgery Token is wrong | 401 | Yes | Plain text | Error |
+| User is banned | 423 | Yes | Plain text | Error with user name |
+| Error verifying the user: User is null | 500 | Yes | Plain text | Error |
+| Error verifying the user: Exception | 500 | Yes | Plain text | Error only, no exception message|
+| User requires two-factor authentication (user misconfiguration) | 412 | Yes | Plain text | Error with user name |
+| User is locked out | 423 | Yes | Plain text | Error with user name |
+| Login failed for user | 403 | Yes | Plain text | Error with user name |
+| General exception | 500 | Yes | Plain text | Text: "Exception", no Exception details |
