@@ -18,7 +18,7 @@
 | Password | string | 63 | Yes | Password |
 | AntiForgeryToken | string | MAX | Yes | Anti-forgery token from client |
 
-### Errors
+### Error Responses
 
 | Error | Status Code | Has Message | Format | Contents | 
 |:------|:-----------:|:-----------:|:------:|:---------|
@@ -30,7 +30,7 @@
 | Inserted database Id is 0 (insertion failed) | 500 | Yes | Plain text | Error |
 | SaveFileTracking insertion to database ended in an exception | 500 | Yes | Plain text | Error without Exception details |
 
-### Successes
+### Success Responses
 
 | Success | Status Code | Has Message | Format | Message Contents |
 |:--------|:-----------:|:-----------:|:------:|:-----------------|
@@ -57,7 +57,7 @@
 | Password | string | 63 | Yes | Password |
 | AntiForgeryToken | string | MAX | Yes | Anti-forgery token from client |
 
-### Errors
+### Error Responses
 
 | Error | Status Code | Has Message | Format | Contents | 
 |:------|:-----------:|:-----------:|:------:|:---------|
@@ -85,7 +85,7 @@
 | User Names do not match | 403 | Yes | Plain text | Error |
 | SaveFileTracking use failed in exception | 500 | Yes | Plain text | Error without Exception details|
 
-### Successes
+### Success Responses
 
 | Success | Status Code | Has Message | Format | Message Contents |
 |:--------|:-----------:|:-----------:|:------:|:-----------------|
