@@ -6,6 +6,31 @@
 - **Controller:** LogController
 - **Method:** Post
 
+## Request Fields
+
+### Normal Post
+
+| Name | Type | Max Length | Required | Contents |
+|:-----|:----:|:----------:|:--------:|:---------|
+| PlainTextDumpLog | File | N/A | Yes | Plain text dump log |
+| HtmlDumpLog | File | N/A | Yes | HTML dump log |
+| XLogEntry | string | MAX | Yes | Xlog file entries separated by a tab, each entry in `key=value` format |
+| UserName | string | 30 | Yes | User name |
+| Password | string | 63 | Yes | Password |
+| AntiForgeryToken | string | MAX | Yes | Anti-forgery token from client |
+
+### Test Connection
+
+| Name | Type | Max Length | Required | Contents |
+|:-----|:----:|:----------:|:--------:|:---------|
+| PlainTextDumpLog | File | N/A | No | Must be not set |
+| HtmlDumpLog | File | N/A | No | Must be not set |
+| XLogEntry | string | MAX | No | Must be not set |
+| UserName | string | 30 | Yes | User name |
+| Password | string | 63 | Yes | Password |
+| AntiForgeryToken | string | MAX | Yes | Anti-forgery token from client |
+
+
 ## Responses
 
 ### Errors
