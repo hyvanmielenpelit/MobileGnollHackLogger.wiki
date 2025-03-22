@@ -1,8 +1,6 @@
 # GnollHack Account server software wiki!
 
-## API
+## APIs
 
-### Responses
-
-- [[Game Log Posting Responses]]
-- [[Save File Tracking Responses]]
+- [[Game Log Posting API]]
+- [[Save File Tracking API]]
