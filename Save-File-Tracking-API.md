@@ -32,8 +32,8 @@
 
 ### Success Responses
 
-| Success | Status Code | Has Message | Format | Message Contents |
-|:--------|:-----------:|:-----------:|:------:|:-----------------|
+| Success | Status Code | Has Message | Format | Contents |
+|:--------|:-----------:|:-----------:|:------:|:---------|
 | SaveFileTracking successfully inserted to database | 200 | Yes | Plain text | Encrypted database Id |
 
 ## Use
@@ -87,8 +87,8 @@
 
 ### Success Responses
 
-| Success | Status Code | Has Message | Format | Message Contents |
-|:--------|:-----------:|:-----------:|:------:|:-----------------|
+| Success | Status Code | Has Message | Format | Contents |
+|:--------|:-----------:|:-----------:|:------:|:---------|
 | SaveFileTracking use succeeded | 200 | No | Empty | Empty |
 
 ## Common 
