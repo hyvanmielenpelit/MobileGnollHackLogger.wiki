@@ -17,7 +17,7 @@
 | User requires two-factor authentication (user misconfiguration) | 412 | Yes | Plain text | Error with user name |
 | User is locked out | 423 | Yes | Plain text | Error with user name |
 | Login failed for user | 403 | Yes | Plain text | Error with user name |
-| General exception | 500 | Yes | Plain text | "Exception" |
+| General exception | 500 | Yes | Plain text | Text: "Exception", no Exception details |
 
 ## Create
 ### Client Request
