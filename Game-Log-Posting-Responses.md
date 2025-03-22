@@ -35,7 +35,7 @@
 | Login failed for user | 403 | No | Empty | Empty |
 | General exception | 500 | Yes | Plain text | Exception message and inner exception message |
 
-### Success
+### Successes
 
 | Success | Status Code | Has Message | Format | Message Contents |
 |:--------|:-----------:|:-----------:|:------:|:-----------------|
