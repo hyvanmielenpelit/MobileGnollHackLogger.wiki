@@ -17,7 +17,7 @@ Returns xlogfile.
 
 ### Server Code
 - **Controller:** LogController
-- **Method:** Get
+- **Method:** GetAsync()
 
 ### Responses
 
@@ -48,7 +48,7 @@ Returns xlogfile entries greater than provided `id`, containing game data posted
     - {id} is exclusive lower bound for game log ids to return.
     - **Example:** `/xlogfile/4`
         - This returns game logs with id 5 or greater.
-- **Method:** GetAsync()
+- **Method:** Get
 - **Headers:**
     - **Range:** Can limit the byte range of returned data.
         - 1 character = 1 byte
