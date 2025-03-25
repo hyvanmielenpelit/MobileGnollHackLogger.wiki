@@ -51,15 +51,15 @@ This data can be read from [[xlogfile|Xlogfile Get API]], which is a simulated t
 | Password is null (perhaps data parsing failed) | 400 | No | Empty | Empty |
 | Anti-Forgery Token is null (perhaps data parsing failed) | 400 | No | Empty | Empty |
 | Anti-Forgery Token is wrong | 401 | No | Empty | Empty |
-| User is banned | 423 | Yes | Plain text | Error with user name |
-| User is banned from sending GameLog entries | 423 | Yes | Plain text | Error with user name |
-| Error verifying the user: User is null | 500 | Yes | Plain text | Error |
-| Error verifying the user: Exception | 500 | Yes | Plain text | Error with exception message |
+| User is banned | 423 | Yes | Plain text | Error text with user name |
+| User is banned from sending GameLog entries | 423 | Yes | Plain text | Error text with user name |
+| Error verifying the user: User is null | 500 | Yes | Plain text | Error text |
+| Error verifying the user: Exception | 500 | Yes | Plain text | Error text with exception message |
 | Plain text dumplog already exists | 409 | No | Empty | Empty |
 | HTML dumplog already exists | 409 | No | Empty | Empty |
-| Inserted database id is 0 (maybe insertion failed). | 500 | Yes | Plain text | Error |
+| Inserted database id is 0 (maybe insertion failed). | 500 | Yes | Plain text | Error text |
 | GameLog insertion to database failed. | 410 | No | Empty | Empty |
-| GameLog insertion to database failed. General Exception. | 500 | Yes | Plain text | Error with exception message |
+| GameLog insertion to database failed. General Exception. | 500 | Yes | Plain text | Error text with exception message |
 | Test connection failed with missing data | 400 | No | Empty | Empty |
 | User requires two-factor authentication (user misconfiguration) | 412 | No | Empty | Empty |
 | User is locked out | 423 | No | Empty | Empty |
