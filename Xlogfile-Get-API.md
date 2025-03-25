@@ -41,7 +41,7 @@ Returns xlogfile.
 
 ## Get xlogfile with minimum ID limiter
 
-Returns xlogfile entries greater than provided `id`, containing game data posted to the server.
+Returns xlogfile entries greater than provided `id`, containing game data posted to the server. The id is a long integer, which is the primary key of the game log database table.
 
 ### Client Request
 - **URL:** `/xlogfile/{id}`
