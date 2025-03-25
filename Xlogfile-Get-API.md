@@ -45,7 +45,7 @@ Returns xlogfile entries greater than provided `id`, containing game data posted
 
 ### Client Request
 - **URL:** `/xlogfile/{id}`
-    - {id} is exclusive lower bound for game log ids to return.
+    - {id} is a long integer for the exclusive lower bound for game log ids to return.
     - **Example:** `/xlogfile/4`
         - This returns game logs with id 5 or greater.
 - **Method:** Get
