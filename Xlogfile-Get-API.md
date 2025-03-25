@@ -14,7 +14,7 @@ Xlogfile is a simulated text file on the server. The data comes from the databas
 
 ### Server Code
 - **Controller:** LogController
-- **Method:** Post
+- **Method:** Get
 
 ### Responses
 
