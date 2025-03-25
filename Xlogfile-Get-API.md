@@ -1,4 +1,4 @@
-## Xlog File
+## Get xlogfile
 
 Returns xlogfile containing game data posted to the server.
 
