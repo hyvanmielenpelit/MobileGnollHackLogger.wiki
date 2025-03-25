@@ -1,3 +1,5 @@
+## Get APIs
+
 ## Post APIs
 
 - [[Game Log Posting API]]
