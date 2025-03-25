@@ -1,14 +1,16 @@
-## Client Request
+## Post Game Log
+
+### Client Request
 - **URL:** `/xlogfile`
 - **Method:** Post
 
-## Server Code
+### Server Code
 - **Controller:** LogController
 - **Method:** Post
 
-## Request Fields
+### Request Fields
 
-### Normal Post
+#### Normal Post
 
 | Name | Type | Max Length | Required | Contents |
 |:-----|:----:|:----------:|:--------:|:---------|
@@ -19,7 +21,7 @@
 | Password | string | 63 | Yes | Password |
 | AntiForgeryToken | string | MAX | Yes | Anti-forgery token from client |
 
-### Test Connection
+#### Test Connection
 
 | Name | Type | Max Length | Required | Contents |
 |:-----|:----:|:----------:|:--------:|:---------|
@@ -31,9 +33,9 @@
 | AntiForgeryToken | string | MAX | Yes | Anti-forgery token from client |
 
 
-## Responses
+### Responses
 
-### Errors
+#### Errors
 
 | Error | Status Code | Has Message | Format | Contents | 
 |:------|:-----------:|:-----------:|:------:|:---------|
@@ -60,7 +62,7 @@
 | Login failed for user | 403 | No | Empty | Empty |
 | General exception | 500 | Yes | Plain text | Exception message and inner exception message |
 
-### Successes
+#### Successes
 
 | Success | Status Code | Has Message | Format | Message Contents |
 |:--------|:-----------:|:-----------:|:------:|:-----------------|
