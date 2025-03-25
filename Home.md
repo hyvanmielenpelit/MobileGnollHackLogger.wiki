@@ -1,6 +1,6 @@
 ## Get APIs
 
-- [[Xlog File Get API]]
+- [[Xlogfile Get API]]
 
 ## Post APIs
 
