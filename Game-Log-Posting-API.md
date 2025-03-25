@@ -1,6 +1,8 @@
 ## Post Game Log
 
-Posts game data and dumplog files at the end of a game. This data can be read from **xlogfile**, which is a simulated text file.
+This is the endpoint for posting **game data** and **dumplog files** at the end of a game.
+
+This data can be read from [[xlogfile|Xlogfile Get API]], which is a simulated text file on the server.
 
 ### Client Request
 - **URL:** `/xlogfile`
