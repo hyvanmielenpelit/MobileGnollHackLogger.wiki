@@ -1,5 +1,7 @@
 ## Post Game Log
 
+Posts game data and dumplog files at the end of a game. This data can be read from **xlogfile**, which is a simulated text file.
+
 ### Client Request
 - **URL:** `/xlogfile`
 - **Method:** Post
