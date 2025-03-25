@@ -23,12 +23,12 @@ Xlogfile is a simulated text file on the server. The data comes from the databas
 
 | Error | Status Code | Has Message | Format | Contents | 
 |:------|:-----------:|:-----------:|:------:|:---------|
-| Range Header bytes min value is not a 64-bit integer | 400 | Yes | Plain text | Error |
-| Range Header bytes max value is not a 64-bit integer | 400 | Yes | Plain text | Error |
-| Range Header bytes max value is less than min value | 416 | Yes | Plain text | Error |
-| Range Header bytes value is malformed. Error when splitting at - | 400 | Yes | Plain text | Error |
-| Range Header bytes field is malformed. Error when splitting at = | 400 | Yes | Plain text | Error |
-| Range Header bytes min value is equal to or greater than the file size. | 416 | Yes | Plain text | Error |
+| Range Header bytes min value is not a 64-bit integer | 400 | Yes | Plain text | Error text |
+| Range Header bytes max value is not a 64-bit integer | 400 | Yes | Plain text | Error text |
+| Range Header bytes max value is less than min value | 416 | Yes | Plain text | Error text |
+| Range Header bytes value is malformed. Error when splitting at - | 400 | Yes | Plain text | Error text |
+| Range Header bytes field is malformed. Error when splitting at = | 400 | Yes | Plain text | Error text |
+| Range Header bytes min value is equal to or greater than the file size. | 416 | Yes | Plain text | Error text |
 
 #### Successes
 
