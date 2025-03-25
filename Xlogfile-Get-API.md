@@ -9,8 +9,8 @@ Xlogfile is a simulated text file on the server. The data comes from the databas
 - **Method:** Get
 - **Headers:**
     - **Range:** Can limit the byte range of returned data.
-        - **Example 1:** `bytes=3000-`
-        - **Example 2:** `bytes=3000-5000`
+        - **Example 1:** `Range: bytes=3000-`
+        - **Example 2:** `Range: bytes=3000-5000`
 
 ### Server Code
 - **Controller:** LogController
