@@ -72,7 +72,7 @@ When a game is **loaded**, the client reads the Encrypted ID from the `.online` 
 - GnollHack Account password
 - GnollHack Anti-Forgery token
 
-If the request succeeds, the game is loaded, and the EncryptedID is marked as used in the database. Furthermore, the .online file is deleted. Upon successful verification of EncryptedID and when the .online file is deleted successfully, the loaded game's **save_files_tracked_successfully is set to 1**. 
+If the request succeeds, the game is loaded, and the EncryptedID is marked as used in the database. Furthermore, the `.online` file is deleted. Upon successful verification of the EncryptedID and when the `.online` file has been deleted successfully, the loaded game's **save_files_tracked_successfully is set to 1**. 
 
 If the use request fails, the game cannot be loaded and it is prompted if the user wants to load it anyways and make it non-eligible for sending to the server. In this case, **save_files_tracked_succesfully is set to 0**. The user can also choose to **contact support**, which leaves the save game untouched on the disk.
 
@@ -83,3 +83,7 @@ Save Game Tracking must be enabled in the settings on Windows, when playing in t
 ## Backup Saves
 
 At the moment, there is no procedure for handling backup saves.
+
+## Crashes
+
+If a game crashes, and the game is recovered, `save_files_tracked_succesfully` is set 0.
