@@ -4,7 +4,7 @@ Save File Tracking is an online process using GnollHack Account, which ensures t
 
 ## Save Files Tracked Successfully
 
-Each game has a integer value, which tells if the game's save files have been succesfully tracked by GnollHack account server.
+Each game has an integer value, which tells if the game's save files have been succesfully tracked by GnollHack account server.
 
 | Value | Meaning |
 |:-----:|:--------|
