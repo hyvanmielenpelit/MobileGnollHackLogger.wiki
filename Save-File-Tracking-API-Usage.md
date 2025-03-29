@@ -1,10 +1,17 @@
 ## Concepts
 
-### Save File Tracked Successfully
+### Save Files Tracked Successfully
 
 Each game has a integer value, which tells if the game's save files have been succesfully tracked by GnollHack account server.
 
+| Value | Meaning |
+|:-----:|:--------|
+| 0 | Not tracked successfully |
+| 1 | Tracked successfully |
+| 2 | Not saved or loaded | 
+
 This value, `save_files_tracked_successfully` starts at 2.
+
 
 ### Security Level (SL)
 
