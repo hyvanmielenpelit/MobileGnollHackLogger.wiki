@@ -14,6 +14,8 @@ Each game has an integer value, which tells if the game's save files have been s
 
 This value, `save_files_tracked_successfully` starts at **2** for modern ports, i.e. Android, iOS, and Windows. For Linux ASCII and legacy ports, it is always 0.
 
+This value can be saved in the save file, but it is also set during loading of the save file.
+
 
 ## Operating System Base Security Levels
 
@@ -80,9 +82,9 @@ If the use request fails, the game cannot be loaded and it is prompted if the us
 
 Save Game Tracking must be enabled in the settings on Windows, when playing in the Tournament Mode.
 
-## Backup Saves
+## Backup Save Files
 
-At the moment, there is no procedure for handling backup saves.
+`save_files_tracked_succesfully` is loaded from the backup save file.
 
 ## Crashes
 
