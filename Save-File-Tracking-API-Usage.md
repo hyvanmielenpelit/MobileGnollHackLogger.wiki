@@ -4,7 +4,7 @@ Save File Tracking is an online process using GnollHack Account, which ensures t
 
 ## Save Files Tracked Successfully
 
-Each game has an integer value, which tells if the game's save files have been succesfully tracked by GnollHack account server.
+Each game has an integer value, which tells if the game's save files have been succesfully tracked by the GnollHack Account server.
 
 | Value | Meaning |
 |:-----:|:--------|
@@ -12,31 +12,31 @@ Each game has an integer value, which tells if the game's save files have been s
 | 1 | Tracked successfully |
 | 2 | Not saved or loaded | 
 
-This value, `save_files_tracked_successfully` starts at 2.
+This value, `save_files_tracked_successfully` starts at **2** for modern ports, i.e. Android, iOS, and Windows. For Linux ASCII and legacy ports, it is always 0.
 
 
-## Operating System Security Levels
+## Operating System Base Security Levels
 
-A game starts at the following security levels based on the operating system:
+Operating systems have the following base security levels:
 
-OS_SL =
+`OS_SL` =
 - Windows: 0
 - Android and iOS: 10
 - Linux server: 100 
 
-## Server Posting at End of Game
+## Final Security Level and Server Posting at End of Game
 
-When a game ends, the client checks the final security level as follows:
+When a game ends, the client calculates the final security level as follows:
 
-`Final SL = save_files_tracked_successfully + OS_SL`
+`Final_SL = save_files_tracked_successfully + OS_SL`
 
-If the result is **1 or higher**, the game posts results to GnollHack Account and reports Final SL in seclvl field.
+If the result is **1 or higher**, the game posts results to GnollHack Account and reports `Final_SL` in the `seclvl` field.
 
 ## Setting
 
 Save Game Tracking can be enabled in the settings. On Windows, this makes it possible to enable Server Posting. On Android and iOS, it is either optional or disabled.
 
-**Save Game Tracking requires a GnollHack Account username and password**, so it is listed in the Server Posting section.
+_Save Game Tracking requires a **GnollHack Account username and password**_, so it is listed in the **Server Posting** section.
 
 ## Effect
 
@@ -75,6 +75,10 @@ When a game is **loaded**, the client reads the Encrypted ID from the `.online` 
 If the request succeeds, the game is loaded, and the EncryptedID is marked as used in the database. Furthermore, the .online file is deleted. Upon successful verification of EncryptedID and when the .online file is deleted successfully, the loaded game's **save_files_tracked_successfully is set to 1**. 
 
 If the use request fails, the game cannot be loaded and it is prompted if the user wants to load it anyways and make it non-eligible for sending to the server. In this case, **save_files_tracked_succesfully is set to 0**. The user can also choose to **contact support**, which leaves the save game untouched on the disk.
+
+## Tournament Mode
+
+Save Game Tracking must be enabled in the settings on Windows, when playing in the Tournament Mode.
 
 ## Backup Saves
 
