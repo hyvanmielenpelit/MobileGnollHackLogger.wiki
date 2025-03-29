@@ -58,7 +58,7 @@ the client requests an online token using the **Create** method in [[Save File T
 
 If it succeeds, the call returns an EncryptedID as a string in the body of the request. The EncryptedID is supposed to be saved in the `save` directory alongside with the save file with the same file name as the save file, but with the `.online` extension (or similar). If this file exists, it tells the client that the save file is tracked by the GnollHack Account server.
 
-Encrypted ID can be savely deleted, which tells the client that the game is no longer tracked by the GnollHack Account server.
+Encrypted ID can be safely deleted, which tells the client that the game is no longer tracked by the GnollHack Account server.
 
 ### Game Loading
 
