@@ -86,4 +86,4 @@ At the moment, there is no procedure for handling backup saves.
 
 ## Crashes
 
-If a game crashes, and the game is recovered, `save_files_tracked_succesfully` is set 0.
+If a game crashes, and the game is recovered, `save_files_tracked_succesfully` is recovered from the checkpoint.
