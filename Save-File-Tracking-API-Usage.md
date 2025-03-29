@@ -13,17 +13,11 @@ Each game has a integer value, which tells if the game's save files have been su
 This value, `save_files_tracked_successfully` starts at 2.
 
 
-### Security Level (SL)
-
-A GnollHack client has a security level based on:
-
-- Operating System
-- GnollHack security settings
-
 ### Operating System Security Levels
 
 A game starts at the following security levels based on the operating system:
 
+OS_SL =
 - Windows: 0
 - Android and iOS: 10
 - Linux server: 100 
@@ -32,10 +26,7 @@ A game starts at the following security levels based on the operating system:
 
 When a game ends, the client checks the final security level as follows:
 
-Final SL = 
-
-- Windows: save_files_tracked_successfully
-- Android, iOS: SL (=10)
+Final SL = save_files_tracked_successfully + OS_SL
 
 If the result is **1 or higher**, the game posts results to GnollHack Account and reports Final SL in seclvl field.
 
@@ -43,7 +34,9 @@ If the result is **1 or higher**, the game posts results to GnollHack Account an
 
 ### Setting
 
-Save Game Tracking can be enabled in the settings and it increases the minimum security level to 1. This makes it possible to enable Server Posting. Save Game Tracking requires a GnollHack Account username and password.
+Save Game Tracking can be enabled in the settings. On Windows, this makes it possible to enable Server Posting. On Android and iOS, it is either optional or disabled.
+
+**Save Game Tracking requires a GnollHack Account username and password**, so it is listed in the Server Posting section.
 
 ### Effect
 
