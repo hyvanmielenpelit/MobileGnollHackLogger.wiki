@@ -40,7 +40,7 @@ Save Game Tracking can be enabled in the settings. On Windows, this makes it pos
 
 ## Effect
 
-### 1. Create EncryptedID using Save File Tracking Create Method
+### Game Saving
 
 When a game is **saved** and:
 
@@ -51,7 +51,7 @@ the client requests an online token using the **Create** method in [[Save File T
 
 Encrypted ID can be savely deleted, which tells the client that the game is no longer tracked by the GnollHack Account server.
 
-### 2. Use EncryptedID using Save File Tracking Use Method
+### Game Loading
 
 When a game is **loaded**, the client reads the Encrypted ID from the `.online` file. If it succeeds, the client sends a request to use the EncryptedID using the **Use** method of [[Save File Tracking API]]. If the request succeeds, the game is loaded, and the EncryptedID is marked as used in the database. Furthermore, the .online file is deleted. Upon successful verification of EncryptedID and when the .online file is deleted successfully, the loaded game's **save_files_tracked_successfully is set to 1**. 
 
