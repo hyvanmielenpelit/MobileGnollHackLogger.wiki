@@ -47,15 +47,34 @@ When a game is **saved** and:
 - Save File Tracking is enabled in the settings
 - **save_files_tracked_succesfully is equal to or greater than 1**
 
-the client requests an online token using the **Create** method in [[Save File Tracking API]]. If it succeeds, the call returns an EncryptedID as a string in the body of the request. The EncryptedID is supposed to be saved in the `save` directory alongside with the game file with the same file name as the save file, but with `.online` ending or similar. This file tells the client that the saved game is tracked by the GnollHack Account server.
+the client requests an online token using the **Create** method in [[Save File Tracking API]]. The required fields are the following:
+
+- The unique Unix TimeStamp of the save file
+- Sha256 hash of the save file base64 encoded
+- File length in bytes
+- GnollHack Account username
+- GnollHack Account password
+- GnollHack Anti-Forgery token
+
+If it succeeds, the call returns an EncryptedID as a string in the body of the request. The EncryptedID is supposed to be saved in the `save` directory alongside with the game file with the same file name as the save file, but with `.online` ending or similar. This file tells the client that the saved game is tracked by the GnollHack Account server.
 
 Encrypted ID can be savely deleted, which tells the client that the game is no longer tracked by the GnollHack Account server.
 
 ### Game Loading
 
-When a game is **loaded**, the client reads the Encrypted ID from the `.online` file. If it succeeds, the client sends a request to use the EncryptedID using the **Use** method of [[Save File Tracking API]]. If the request succeeds, the game is loaded, and the EncryptedID is marked as used in the database. Furthermore, the .online file is deleted. Upon successful verification of EncryptedID and when the .online file is deleted successfully, the loaded game's **save_files_tracked_successfully is set to 1**. 
+When a game is **loaded**, the client reads the Encrypted ID from the `.online` file. If it succeeds, the client sends a request to use the EncryptedID using the **Use** method of [[Save File Tracking API]]. The required fields are:
 
-If the use request fails, the game cannot be loaded and it is prompted if the user wants to make it non-eligible for sending to the server. In this case, **save_files_tracked_succesfully is set to 0**. The user can also choose to **contact support**, which leaves the save game untouched on the disk.
+- EncryptedID
+- The unique Unix TimeStamp of the save file
+- Sha256 hash of the save file base64 encoded
+- File length in bytes
+- GnollHack Account username
+- GnollHack Account password
+- GnollHack Anti-Forgery token
+
+If the request succeeds, the game is loaded, and the EncryptedID is marked as used in the database. Furthermore, the .online file is deleted. Upon successful verification of EncryptedID and when the .online file is deleted successfully, the loaded game's **save_files_tracked_successfully is set to 1**. 
+
+If the use request fails, the game cannot be loaded and it is prompted if the user wants to load it anyways and make it non-eligible for sending to the server. In this case, **save_files_tracked_succesfully is set to 0**. The user can also choose to **contact support**, which leaves the save game untouched on the disk.
 
 ## Backup Saves
 
