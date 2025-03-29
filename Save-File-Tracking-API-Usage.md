@@ -47,7 +47,7 @@ _Save Game Tracking requires a **GnollHack Account username and password**_, so 
 When a game is **saved** and:
 
 - Save File Tracking is enabled in the settings
-- **save_files_tracked_succesfully is equal to or greater than 1**
+- **`save_files_tracked_successfully` is equal to or greater than 1**
 
 the client requests an online token using the **Create** method in [[Save File Tracking API]]. The required fields are the following:
 
@@ -76,7 +76,7 @@ When a game is **loaded**, the client reads the Encrypted ID from the `.online` 
 
 If the request succeeds, the game is loaded, and the EncryptedID is marked as used in the database. Furthermore, the `.online` file is deleted. Upon successful verification of the EncryptedID and when the `.online` file has been deleted successfully, the loaded game's **`save_files_tracked_successfully` is set to 1**. 
 
-If the use request fails, the game cannot be loaded and it is prompted if the user wants to load it anyways and make it non-eligible for sending to the server. In this case, **`save_files_tracked_succesfully` is set to 0**. The user can also choose to **contact support**, which leaves the save game untouched on the disk.
+If the use request fails, the game cannot be loaded and it is prompted if the user wants to load it anyways and make it non-eligible for sending to the server. In this case, **`save_files_tracked_successfully` is set to 0**. The user can also choose to **contact support**, which leaves the save game untouched on the disk.
 
 ## Tournament Mode
 
@@ -84,8 +84,8 @@ Save Game Tracking must be enabled in the settings on Windows, when playing in t
 
 ## Backup Save Files
 
-`save_files_tracked_succesfully` is loaded from the backup save file.
+`save_files_tracked_successfully` is loaded from the backup save file.
 
 ## Crashes
 
-If a game crashes, and the game is recovered, `save_files_tracked_succesfully` is recovered from the checkpoint.
+If a game crashes, and the game is recovered, `save_files_tracked_successfully` is recovered from the checkpoint.
