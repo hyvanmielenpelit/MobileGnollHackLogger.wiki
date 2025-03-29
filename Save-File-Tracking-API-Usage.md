@@ -14,7 +14,7 @@ Each game has an integer value, which tells if the game's save files have been s
 
 This value, `save_files_tracked_successfully`, starts at **2** for modern ports, i.e. Android, iOS, and Windows. For Linux ASCII and legacy ports, it is always 0.
 
-This value is saved in the save file, but it is also set during loading of the save file.
+This value is saved in the save file, but it is also set during the loading of the save file.
 
 
 ## Operating System Base Security Levels
