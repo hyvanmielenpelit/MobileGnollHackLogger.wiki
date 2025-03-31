@@ -1,6 +1,6 @@
 ## Save File Tracking
 
-Save File Tracking is an online process using GnollHack Account, which ensures that save games are not modified and loaded only once.
+Save File Tracking is a process using GnollHack Account, which ensures that save files are **not modified** and **loaded only once**.
 
 ## Save Files Tracked Successfully
 
@@ -49,7 +49,7 @@ When a game is **saved** and:
 - Save File Tracking is enabled in the settings
 - **`save_files_tracked_successfully` is equal to or greater than 1**
 
-the client requests an online token using the **Create** method in [[Save File Tracking API]]. The required fields are the following:
+the client requests EncryptedID using the **Create** method in [[Save File Tracking API]]. The required fields are the following:
 
 - The unique Unix TimeStamp of the save file
 - Sha256 hash of the save file base64 encoded
@@ -58,13 +58,13 @@ the client requests an online token using the **Create** method in [[Save File T
 - GnollHack Account password
 - GnollHack Anti-Forgery token
 
-If it succeeds, the call returns an EncryptedID as a string in the body of the request. The EncryptedID is supposed to be saved in the `save` directory alongside with the save file with the same file name as the save file, but with the `.online` extension (or similar). If this file exists, it tells the client that the save file is tracked by the GnollHack Account server.
+If it succeeds, the call returns an EncryptedID as a string in the body of the request. The EncryptedID is supposed to be saved in the `save` directory alongside with the save file with the same file name as the save file, but with the `.ghsft` extension (GnollHack Save File Tracking). If this file exists, it tells the client that the save file is tracked by the GnollHack Account server.
 
 Encrypted ID can be safely deleted, which tells the client that the game is no longer tracked by the GnollHack Account server.
 
 ### Game Loading
 
-When a game is **loaded**, the client reads the Encrypted ID from the `.online` file. If it succeeds, the client sends a request to use the EncryptedID using the **Use** method of [[Save File Tracking API]]. The required fields are:
+When a game is **loaded**, the client reads the Encrypted ID from the `.ghsft` file. If it succeeds, the client sends a request to use the EncryptedID using the **Use** method of [[Save File Tracking API]]. The required fields are:
 
 - EncryptedID
 - The unique Unix TimeStamp of the save file
@@ -74,7 +74,7 @@ When a game is **loaded**, the client reads the Encrypted ID from the `.online` 
 - GnollHack Account password
 - GnollHack Anti-Forgery token
 
-If the request succeeds, the game is loaded, and the EncryptedID is marked as used in the database. Furthermore, the `.online` file is deleted. Upon successful verification of the EncryptedID and when the `.online` file has been deleted successfully, the loaded game's **`save_files_tracked_successfully` is set to 1**. 
+If the request succeeds, the game is loaded, and the EncryptedID is marked as used in the database. Furthermore, the `.ghsft` file is deleted. Upon successful verification of the EncryptedID and when the `.ghsft` file has been deleted successfully, the loaded game's **`save_files_tracked_successfully` is set to 1**. 
 
 If the use request fails, the game cannot be loaded and it is prompted if the user wants to load it anyways and make it non-eligible for sending to the server. In this case, **`save_files_tracked_successfully` is set to 0**. The user can also choose to **contact support**, which leaves the save game untouched on the disk.
 
@@ -96,4 +96,4 @@ If a save file from a previous version of GnollHack (which doesn't have Save Fil
 
 ## Enabling and Disabling Save File Tracking
 
-If Save File Tracking is disabled, games will be loaded with `save_files_tracked_successfully` = 0. However, if `save_files_tracked_successfully` > 0 in the save file (and a corresponding `.online` file is found on the disk), the game will warn about this and offer to automatically enable Save File Tracking before saving. If enabled, the save file will be tracked.
+If Save File Tracking is disabled, games will be loaded with `save_files_tracked_successfully` = 0. However, if `save_files_tracked_successfully` > 0 in the save file (and a corresponding `.ghsft` file is found on the disk), the game will warn about this and offer to automatically enable Save File Tracking before saving. If enabled, the save file will be tracked.
