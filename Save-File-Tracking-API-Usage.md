@@ -17,9 +17,9 @@ This value, `save_files_tracked_successfully`, starts at **2** for modern ports,
 This value is saved in the save file, but it is also set during the loading of the save file.
 
 
-## Operating System Base Security Levels
+## Operating System Security Levels
 
-Operating systems have the following base security levels:
+Operating systems have the following security levels:
 
 `OS_SL` =
 - Windows: 0
