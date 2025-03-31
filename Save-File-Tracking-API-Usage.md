@@ -26,7 +26,7 @@ Operating systems have the following security levels:
 - Android and iOS: 10
 - Linux server: 100 
 
-However, a Linux server doesn't post files to GnollHack Account and doesn't track save files, so it's here only for comparison. A Linux server always writes 100 to the `seclvl` field in the `xlogfile`.
+However, a Linux server doesn't post files to GnollHack Account and doesn't track save files, so it's here only for comparison. A Linux server always writes 100 to the `seclvl` field in `xlogfile`.
 
 ## Final Security Level and Server Posting at End of Game
 
