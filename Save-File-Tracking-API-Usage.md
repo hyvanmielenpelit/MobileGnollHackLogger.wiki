@@ -89,3 +89,11 @@ Save Game Tracking must be enabled in the settings on Windows, when playing in t
 ## Crashes
 
 If a game crashes, and the game is recovered, `save_files_tracked_successfully` is recovered from the checkpoint.
+
+## Save Files from Previous Versions
+
+If a save file from a previous version of GnollHack (which doesn't have Save File Tracking) is loaded, the game will be given `save_files_tracked_successfully` = 1, by default, to make it eligible for server posting.
+
+## Enabling and Disabling Save File Tracking
+
+If Save File Tracking is disabled, games will be loaded with `save_files_tracked_successfully` = 0. However, if `save_files_tracked_successfully` > 0 in the save file (and `.online` file in the disk), the game will warn about this and offer to automatically enable Save File Tracking before saving. If enabled, the save file will be tracked.
