@@ -96,4 +96,10 @@ If a save file from a previous version of GnollHack (which doesn't have Save Fil
 
 ## Enabling and Disabling Save File Tracking
 
+### Saving
+
+If Save File Tracking is disabled, but the game has `save_files_tracked_successfully` > 0, the game will prompt to automatically enable Save File Tracking before saving. If enabled, the save file will be tracked. If not, the file will not be tracked and saved with `save_files_tracked_successfully` = 0.
+
+### Loading
+
 If Save File Tracking is disabled, games will be loaded with `save_files_tracked_successfully` = 0. However, if `save_files_tracked_successfully` > 0 in the save file (and a corresponding `.ghsft` file is found on the disk), the game will warn about this and offer to automatically enable Save File Tracking before loading. If enabled, the save file will be tracked.
