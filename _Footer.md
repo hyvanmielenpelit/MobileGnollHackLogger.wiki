@@ -1,0 +1,1 @@
+&copy; 2025 [Sound Mind Games](https://soundmindgames.org)
