@@ -96,4 +96,4 @@ If a save file from a previous version of GnollHack (which doesn't have Save Fil
 
 ## Enabling and Disabling Save File Tracking
 
-If Save File Tracking is disabled, games will be loaded with `save_files_tracked_successfully` = 0. However, if `save_files_tracked_successfully` > 0 in the save file (and `.online` file in the disk), the game will warn about this and offer to automatically enable Save File Tracking before saving. If enabled, the save file will be tracked.
+If Save File Tracking is disabled, games will be loaded with `save_files_tracked_successfully` = 0. However, if `save_files_tracked_successfully` > 0 in the save file (and a corresponding `.online` file is found on the disk), the game will warn about this and offer to automatically enable Save File Tracking before saving. If enabled, the save file will be tracked.
