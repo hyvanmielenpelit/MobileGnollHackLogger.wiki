@@ -2,6 +2,8 @@
 
 Save File Tracking is a process using GnollHack Account, which ensures that save files are **not modified** and **loaded only once**.
 
+It is meant to be used mainly on **Windows** only.
+
 ## Save Files Tracked Successfully
 
 Each game has an integer value, which tells if the game's save files have been succesfully tracked by the GnollHack Account server.
